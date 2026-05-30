@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String        @id @default(cuid())
+  email     String        @unique
+  name      String?
+  password  String        // Salted PBKDF2 hashed password
+  createdAt DateTime      @default(now())
+  records   AuditRecord[]
+}
+
+model AuditRecord {
+  id             String   @id @default(cuid())
+  url            String
+  createdAt      DateTime @default(now())
+  uxScore        Int
+  accessibility  Int
+  conversion     Int
+  mobileScore    Int
+  summary        String
+  issuesJson     String   // Stringified JSON array of AuditIssue[]
+  fixesJson      String   // Stringified JSON object of recommendations
+  screenshotUrl  String?  // For Visual Audits (Feature 1)
+  visualCritique String?  // For Visual Audits (Feature 1)
+  pagesJson      String?  // New field: Stringified JSON array of PageReport[] (Feature 3)
+  userId         String?  // New field: Relational link (nullable for guest audits)
+  user           User?    @relation(fields: [userId], references: [id])
+}

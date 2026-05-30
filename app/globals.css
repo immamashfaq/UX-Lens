@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
+@theme {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-editorial: var(--border-editorial);
+  --color-border-editorial-focus: var(--border-editorial-focus);
+  
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-red: var(--accent-red);
+  --color-accent-green: var(--accent-green);
+  --color-accent-blue: var(--accent-blue);
+
+  --color-severity-high: var(--severity-high);
+  --color-severity-medium: var(--severity-medium);
+  --color-severity-low: var(--severity-low);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fefcfb; /* Warm parchment background */
+  --surface: #faf6ee; /* Ivory / cream */
+  --surface-hover: #f3edd3; /* Warm parchment hover */
+  --ink: #1c1917; /* Deep ink black */
+  --ink-muted: #57534e; /* Faded ink */
+  --border-editorial: #dfd9cf; /* Elegant printed report borders */
+  --border-editorial-focus: #b45309; /* Amber focus */
+  --accent-gold: #b45309; /* Gold */
+  --accent-red: #991b1b; /* Dusty red */
+  --accent-green: #166534; /* Olive green */
+  --accent-blue: #1e3a8a; /* Faded blue */
+
+  --severity-low: #166534;
+  --severity-medium: #b45309;
+  --severity-high: #991b1b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg: #141412; /* Dark charcoal */
+  --surface: #1e1e1b; /* Deep brown-black */
+  --surface-hover: #2a2a26; /* Gallery hover */
+  --ink: #f5f5f4; /* Warm ivory */
+  --ink-muted: #a8a29e; /* Muted beige-gray */
+  --border-editorial: #333330; /* Darker paper lines */
+  --border-editorial-focus: #d97706; /* Brass focus */
+  --accent-gold: #d97706; /* Antique brass */
+  --accent-red: #ef4444; /* Warm red */
+  --accent-green: #22c55e; /* Muted lime green */
+  --accent-blue: #3b82f6; /* Soft blue */
+
+  --severity-low: #22c55e;
+  --severity-medium: #d97706;
+  --severity-high: #ef4444;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Global resets and typography styling */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+}
+
+/* Custom Selection style */
+::selection {
+  background-color: var(--accent-gold);
+  color: var(--bg);
+}
+
+/* SVG Grain Noise Overlay for the editorial printed look */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  content: "";
+  opacity: 0.035; /* Subtle noise */
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.dark .grain-overlay {
+  opacity: 0.05; /* Slightly higher contrast on dark screens */
+}
+
+/* Elegant scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-editorial);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* Custom interactive ring colors */
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--border-editorial-focus);
+  outline-offset: 2px;
+}
+
+/* Smooth motion default adjustments */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
